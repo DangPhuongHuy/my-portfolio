@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Chế độ sáng: Giấy da Stardew Valley (Parchment + Viền gỗ nâu đậm Neo-brutalism) */
+  :root {
+    --background: 42 75% 89%;
+    --foreground: 25 56% 16%;
+    --card: 43 85% 94%;
+    --card-foreground: 25 56% 16%;
+    --primary: 28 78% 42%;
+    --primary-foreground: 43 85% 96%;
+    --secondary: 98 42% 42%;
+    --secondary-foreground: 43 85% 96%;
+    --muted: 40 52% 82%;
+    --muted-foreground: 25 35% 35%;
+    --accent: 43 92% 56%;
+    --accent-foreground: 25 56% 14%;
+    --destructive: 0 78% 48%;
+    --destructive-foreground: 43 85% 96%;
+    --border: 25 56% 18%;
+    --input: 25 56% 18%;
+    --ring: 28 78% 42%;
+    --radius: 0px;
+    --dot-color: rgba(74, 44, 22, 0.16);
+    --shadow-color: #4a2c16;
+  }
+
+  /* Chế độ tối mặc định: Terminal Đêm Stardew (Nền chấm bi tối + Viền vàng kem đậm) */
+  .dark {
+    --background: 229 24% 9%;
+    --foreground: 44 62% 88%;
+    --card: 228 24% 13%;
+    --card-foreground: 44 62% 88%;
+    --primary: 44 62% 75%;
+    --primary-foreground: 229 24% 9%;
+    --secondary: 98 52% 54%;
+    --secondary-foreground: 229 24% 9%;
+    --muted: 228 22% 18%;
+    --muted-foreground: 225 18% 68%;
+    --accent: 44 62% 75%;
+    --accent-foreground: 229 24% 9%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 44 62% 95%;
+    --border: 44 62% 75%;
+    --input: 44 62% 75%;
+    --ring: 44 62% 75%;
+    --radius: 0px;
+    --dot-color: rgba(230, 210, 152, 0.14);
+    --shadow-color: #e6d298;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
+
+  /* VT323 hỗ trợ 100% tiếng Việt có dấu, giữ font-weight 400 để nét pixel sắc cạnh */
+  h1, h2, h3 {
+    font-family: var(--font-pixel), var(--font-mono), monospace;
+    font-weight: 400 !important;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+}
+
+/* Tiện ích Neo-brutalism / Retro Box */
+.retro-box {
+  border: 2px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+}
+
+.retro-btn {
+  border: 2px solid hsl(var(--border));
+  box-shadow: 3px 3px 0px 0px var(--shadow-color);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.retro-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px var(--shadow-color);
+}
+
+/* Shiki Dual Theme (Light & Dark) */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+  background-color: transparent !important;
+}
+
+.shiki-wrapper pre {
+  margin: 0;
+  background: transparent !important;
+}
